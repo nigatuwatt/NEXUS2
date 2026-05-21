@@ -1,0 +1,6 @@
+out/
+data/nexus-data.json
+lib/gson-2.11.0.jar
+lib/javafx-sdk-11/
+lib/javafx-sdk.zip
+sources.txt

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<GridPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+          fx:controller="com.nexus.ui.controller.IncidentDialogController"
+          styleClass="incident-dialog" hgap="12" vgap="12">
+    <padding>
+        <Insets top="20" right="24" bottom="12" left="24"/>
+    </padding>
+    <columnConstraints>
+        <ColumnConstraints minWidth="140" prefWidth="160"/>
+        <ColumnConstraints hgrow="ALWAYS" minWidth="220"/>
+    </columnConstraints>
+    <Label text="Response types" GridPane.rowIndex="0" GridPane.columnIndex="0" styleClass="dialog-label"/>
+    <VBox spacing="8" GridPane.rowIndex="0" GridPane.columnIndex="1">
+        <CheckBox fx:id="fireCheck" text="Fire" styleClass="dialog-check"/>
+        <CheckBox fx:id="medicalCheck" text="Medical" styleClass="dialog-check"/>
+        <CheckBox fx:id="crimeCheck" text="Crime / Police" styleClass="dialog-check"/>
+        <Label fx:id="typeErrorLabel" text="Select at least one type." styleClass="dialog-error" visible="false" managed="false"/>
+    </VBox>
+    <Label text="Priority" GridPane.rowIndex="1" GridPane.columnIndex="0" styleClass="dialog-label"/>
+    <ComboBox fx:id="priorityBox" GridPane.rowIndex="1" GridPane.columnIndex="1" maxWidth="Infinity" styleClass="dialog-combo"/>
+    <Label text="Location" GridPane.rowIndex="2" GridPane.columnIndex="0" styleClass="dialog-label"/>
+    <ComboBox fx:id="locationBox" GridPane.rowIndex="2" GridPane.columnIndex="1" maxWidth="Infinity" styleClass="dialog-combo"/>
+</GridPane>

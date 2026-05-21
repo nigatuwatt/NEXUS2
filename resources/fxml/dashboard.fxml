@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.web.WebView?>
+
+<BorderPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.nexus.ui.controller.DashboardController"
+            prefWidth="1200" prefHeight="800" styleClass="dashboard-root"
+            maxWidth="Infinity" maxHeight="Infinity">
+    
+    <top>
+        <VBox spacing="8">
+            <padding>
+                <Insets top="12" right="16" bottom="4" left="16"/>
+            </padding>
+            <HBox alignment="CENTER_LEFT" spacing="16">
+                <VBox>
+                    <Label text="Addis Ababa Nexus" styleClass="header-title"/>
+                    <Label text="Intelligent Emergency Dispatcher" styleClass="header-sub"/>
+                </VBox>
+                <Pane HBox.hgrow="ALWAYS"/>
+                <Label fx:id="operatorLabel" styleClass="header-user"/>
+                <Button text="History" onAction="#onHistory" styleClass="btn-secondary"/>
+                <Button text="Sign Out" onAction="#onSignOut" styleClass="btn-secondary"/>
+            </HBox>
+            
+            <HBox fx:id="districtBar" spacing="6" styleClass="district-bar" maxWidth="Infinity"/>
+            
+            <HBox spacing="12">
+                <VBox fx:id="hospitalPanel" prefWidth="320" spacing="6" styleClass="status-panel">
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <Label text="Hospitals" styleClass="panel-title" HBox.hgrow="ALWAYS"/>
+                        <Button text="Restart States" onAction="#onRestartStates" styleClass="btn-restart"/>
+                    </HBox>
+                    <ScrollPane fitToWidth="true" styleClass="dark-scroll" VBox.vgrow="ALWAYS" prefHeight="130">
+                        <VBox fx:id="hospitalBox" spacing="4"/>
+                    </ScrollPane>
+                </VBox>
+                
+                <VBox fx:id="unitPanel" HBox.hgrow="ALWAYS" spacing="6" styleClass="status-panel">
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <Label text="Emergency Units" styleClass="panel-title" HBox.hgrow="ALWAYS"/>
+                        <Button text="Restart States" onAction="#onRestartStates" styleClass="btn-restart"/>
+                        <Button text="Random Locations" onAction="#onRandomLocations" styleClass="btn-random-loc"/>
+                    </HBox>
+                    <HBox spacing="8" HBox.hgrow="ALWAYS">
+                        <VBox fx:id="fireUnitsBox" spacing="4" HBox.hgrow="ALWAYS"/>
+                        <VBox fx:id="policeUnitsBox" spacing="4" HBox.hgrow="ALWAYS"/>
+                        <VBox fx:id="medicalUnitsBox" spacing="4" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                </VBox>
+            </HBox>
+        </VBox>
+    </top>
+
+    <left>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" 
+                    style="-fx-background-color: transparent; -fx-background: transparent; -fx-viewport-background: transparent;"
+                    prefWidth="215">
+            <content>
+                <VBox spacing="8" styleClass="filter-panel" prefWidth="200">
+                    <padding>
+                        <Insets top="10" right="12" bottom="14" left="12"/>
+                    </padding>
+                    <Label text="Filters" styleClass="panel-title"/>
+                    <Label text="Type"/>
+                    <ComboBox fx:id="typeFilter" prefWidth="180" maxWidth="Infinity"/>
+                    <Label text="Priority"/>
+                    <ComboBox fx:id="priorityFilter" prefWidth="180" maxWidth="Infinity"/>
+                    <Label text="District"/>
+                    <ComboBox fx:id="districtFilter" prefWidth="180" maxWidth="Infinity"/>
+                    <Button text="Apply Filters" onAction="#onApplyFilters" styleClass="btn-secondary" maxWidth="Infinity"/>
+                    <Button text="Clear Filters" onAction="#onClearFilters" styleClass="btn-secondary" maxWidth="Infinity"/>
+                    <Separator/>
+                    <Button text="New Incident" onAction="#onNewIncident" styleClass="btn-success" maxWidth="Infinity"/>
+                    <Button text="Random Incident" onAction="#onRandomIncident" styleClass="btn-warning" maxWidth="Infinity"/>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </left>
+
+    <center>
+        <VBox spacing="8" maxWidth="Infinity" maxHeight="Infinity">
+            <padding>
+                <Insets top="4" right="16" bottom="12" left="8"/>
+            </padding>
+            <Label text="Active Incidents &amp; Live Dispatch Map" styleClass="panel-title"/>
+            
+            <SplitPane dividerPositions="0.55" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent; -fx-box-border: transparent;">
+                <items>
+                    
+                    <TableView fx:id="incidentTable" maxWidth="Infinity" maxHeight="Infinity" styleClass="incident-table">
+                        <columns>
+                            <TableColumn fx:id="idCol" text="ID" prefWidth="60" minWidth="50"/>
+                            <TableColumn fx:id="typeCol" text="Types" prefWidth="130" minWidth="100"/>
+                            <TableColumn fx:id="locationCol" text="Location" prefWidth="120" minWidth="90"/>
+                            <TableColumn fx:id="priorityCol" text="Priority" prefWidth="90" minWidth="70"/>
+                            <TableColumn fx:id="statusCol" text="Status" prefWidth="100" minWidth="70"/>
+                        </columns>
+                    </TableView>
+                    
+                    <AnchorPane minWidth="200" style="-fx-background-color: #1e222b; -fx-border-color: #2d323f; -fx-border-radius: 6; -fx-background-radius: 6;">
+                        <children>
+                            <WebView fx:id="mapWebView" 
+                                     AnchorPane.topAnchor="2.0" AnchorPane.bottomAnchor="2.0" 
+                                     AnchorPane.leftAnchor="2.0" AnchorPane.rightAnchor="2.0"/>
+                        </children>
+                    </AnchorPane>
+                    
+                </items>
+            </SplitPane>
+            
+            <ScrollPane fitToHeight="true" vbarPolicy="NEVER" hbarPolicy="AS_NEEDED"
+                        style="-fx-background-color: transparent; -fx-background: transparent; -fx-viewport-background: transparent;">
+                <content>
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Button text="Edit" onAction="#onEdit" styleClass="btn-secondary"/>
+                        <Button text="Delete" onAction="#onDelete" styleClass="btn-danger"/>
+                        <Button text="Dispatch" onAction="#onDispatch" styleClass="btn-primary"/>
+                        <Button text="Dispatch All" onAction="#onDispatchAll" styleClass="btn-primary"/>
+                        <Button text="Dispatch &amp; Complete" onAction="#onDispatchAndComplete" styleClass="btn-accent"/>
+                        <Button text="Complete" onAction="#onComplete" styleClass="btn-success"/>
+                    </HBox>
+                </content>
+            </ScrollPane>
+        </VBox>
+    </center>
+</BorderPane>

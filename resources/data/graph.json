@@ -1,0 +1,22 @@
+{
+  "edges": [
+    ["BOLE", "KAZANCHIS", 4],
+    ["BOLE", "MEXICO", 5],
+    ["PIASSA", "MERKATO", 3],
+    ["PIASSA", "ARADA", 2],
+    ["MERKATO", "KOLFE", 4],
+    ["MERKATO", "ARADA", 3],
+    ["KAZANCHIS", "CMC", 2],
+    ["KAZANCHIS", "PIASSA", 5],
+    ["CMC", "YEKA", 3],
+    ["MEXICO", "SARBET", 3],
+    ["SARBET", "KOLFE", 4],
+    ["KOLFE", "YEKA", 5],
+    ["YEKA", "CMC", 4],
+    ["ARADA", "PIASSA", 2],
+    ["BOLE", "SARBET", 6],
+    ["CMC", "PIASSA", 4],
+    ["MEXICO", "KOLFE", 7],
+    ["KAZANCHIS", "MEXICO", 6]
+  ]
+}

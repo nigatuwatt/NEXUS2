@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.nexus.ui.controller.LoginController"
+      alignment="CENTER" spacing="12" styleClass="auth-root">
+    <padding>
+        <Insets top="32" right="40" bottom="32" left="40"/>
+    </padding>
+    <Label text="Addis Ababa Nexus" styleClass="title"/>
+    <Label text="Intelligent Emergency Dispatcher" styleClass="subtitle"/>
+    <Separator/>
+    <Label text="Operator Sign In"/>
+    <TextField fx:id="usernameField" promptText="Username"/>
+    <PasswordField fx:id="passwordField" promptText="Password"/>
+    <Label fx:id="errorLabel" styleClass="error" visible="false" managed="false"/>
+    <HBox spacing="10" alignment="CENTER">
+        <Button text="Sign In" onAction="#onSignIn" defaultButton="true"/>
+        <Button text="Register" onAction="#onRegister"/>
+    </HBox>
+    <Label text="Default: admin / admin123" styleClass="hint"/>
+</VBox>

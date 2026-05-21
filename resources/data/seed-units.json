@@ -1,0 +1,11 @@
+[
+  {"id": "F-01", "agency": "FIRE", "district": "BOLE", "available": true},
+  {"id": "F-02", "agency": "FIRE", "district": "MERKATO", "available": true},
+  {"id": "F-03", "agency": "FIRE", "district": "KAZANCHIS", "available": true},
+  {"id": "P-01", "agency": "POLICE", "district": "PIASSA", "available": true},
+  {"id": "P-02", "agency": "POLICE", "district": "ARADA", "available": true},
+  {"id": "P-03", "agency": "POLICE", "district": "CMC", "available": true},
+  {"id": "M-01", "agency": "MEDICAL", "district": "CMC", "available": true},
+  {"id": "M-02", "agency": "MEDICAL", "district": "SARBET", "available": true},
+  {"id": "M-03", "agency": "MEDICAL", "district": "YEKA", "available": true}
+]

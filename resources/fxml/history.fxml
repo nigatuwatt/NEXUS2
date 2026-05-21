@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.nexus.ui.controller.HistoryController"
+            styleClass="dashboard-root"
+            prefWidth="1000" prefHeight="520" maxWidth="Infinity" maxHeight="Infinity">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <padding>
+                <Insets top="16" right="16" bottom="8" left="16"/>
+            </padding>
+            <Label text="Incident History" styleClass="header-title"/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Button text="Back to Dashboard" onAction="#onBack"/>
+        </HBox>
+    </top>
+    <center>
+        <VBox maxWidth="Infinity" maxHeight="Infinity">
+            <padding>
+                <Insets top="8" right="16" bottom="16" left="16"/>
+            </padding>
+            <TableView fx:id="historyTable" VBox.vgrow="ALWAYS" maxWidth="Infinity" maxHeight="Infinity"
+                       styleClass="incident-table">
+                <columns>
+                    <TableColumn fx:id="idCol" text="ID" prefWidth="100" minWidth="80"/>
+                    <TableColumn fx:id="typeCol" text="Types" prefWidth="160" minWidth="120"/>
+                    <TableColumn fx:id="locationCol" text="Location" prefWidth="160" minWidth="100"/>
+                    <TableColumn fx:id="priorityCol" text="Priority" prefWidth="100" minWidth="80"/>
+                    <TableColumn fx:id="statusCol" text="Status" prefWidth="120" minWidth="80"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane>

@@ -1,0 +1,9 @@
+{
+  "java.project.referencedLibraries": [
+    "lib/gson-2.11.0.jar",
+    "lib/javafx-sdk-11/lib/**/*.jar"
+  ],
+  "java.project.sourcePaths": [
+    "src"
+  ]
+}

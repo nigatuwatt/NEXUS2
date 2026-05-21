@@ -1,0 +1,5 @@
+[
+  {"id": "H-01", "name": "Tikur Anbessa", "district": "PIASSA", "totalBeds": 10, "occupiedBeds": 2},
+  {"id": "H-02", "name": "St. Paul's", "district": "CMC", "totalBeds": 8, "occupiedBeds": 8},
+  {"id": "H-03", "name": "Alert Hospital", "district": "BOLE", "totalBeds": 12, "occupiedBeds": 4}
+]

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.nexus.ui.controller.RegisterController"
+      alignment="CENTER" spacing="10" styleClass="auth-root">
+    <padding>
+        <Insets top="28" right="36" bottom="28" left="36"/>
+    </padding>
+    <Label text="Register Operator" styleClass="title"/>
+    <TextField fx:id="displayNameField" promptText="Display name"/>
+    <TextField fx:id="usernameField" promptText="Username"/>
+    <PasswordField fx:id="passwordField" promptText="Password"/>
+    <PasswordField fx:id="confirmField" promptText="Confirm password"/>
+    <Label fx:id="errorLabel" styleClass="error" visible="false" managed="false"/>
+    <HBox spacing="10" alignment="CENTER">
+        <Button text="Create Account" onAction="#onRegister" defaultButton="true"/>
+        <Button text="Back" onAction="#onBack"/>
+    </HBox>
+</VBox>
